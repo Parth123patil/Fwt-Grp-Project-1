@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Random Quote Generator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: black;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #1e1e1e;
+      padding: 2rem;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 8px 16px rgba(255,255,255,0.1);
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-top: 1rem;
+      cursor: pointer;
+      background-color: #0078D4;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background-color: #005a9e;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1> Random Quote Generator</h1>
+    <p id="quote">Click the Generate Quote button to get your quote!</p>
+    <button onclick="generateQuote()">Generate Quote</button>
+  </div>
+
+  <script>
+    const quotes = [
+      "Believe you can and you're halfway there.",
+      "Jo hota hai acche ke liye hota hai.",
+      "Success doesn’t come from what you do occasionally, it comes from what you do consistently.",
+      "Har andhera ek naye savere ka sanket hota hai.",
+      "Expect nothing, appreciate everything.",
+      "Jithe ichha, tithe marg.",
+    ];
+
+    function generateQuote() {
+      const randomIndex = Math.floor(Math.random() * quotes.length);
+      const selectedQuote = quotes[randomIndex];
+      document.getElementById("quote").textContent = selectedQuote;
+      alert(selectedQuote);
+    }
+  </script>
+</body>
+</html>
